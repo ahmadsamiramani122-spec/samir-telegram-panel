@@ -1,30 +1,26 @@
-# Samir Telegram Management Panel (prototype)
+# Samir Telegram Panel — prototype
 
-This is a private Telegram bot that lets its owner manage saved reply templates and a panel on/off setting.
+This is a small Telegram **management bot**. It stores an on/off setting and a default reply text for the owner.
 
 ## Important limitation
-This prototype is **not connected to your personal Telegram account**. It does not read or send messages as your personal account, detect your personal online/offline status, or run an automatic reply on your behalf. It is only a management panel bot. A separate, permitted integration would be needed for any account-level behavior.
+This bot does **not** connect to, read, or send messages from your personal Telegram account. It only responds to you inside the separate BotFather bot. Personal-account auto-replies are not implemented here.
 
-## Replit setup
+Render's free web service may sleep when idle. This is suitable for testing, not a guarantee of always-on or instant operation.
 
-1. Create a new Python Repl.
-2. Upload `main.py` and `requirements.txt`.
-3. In Replit, open **Secrets** (lock icon) and add:
-   - `TELEGRAM_BOT_TOKEN` = the token from BotFather
-   - `ADMIN_ID` = your numeric Telegram user ID
-4. Install dependencies from `requirements.txt` if Replit does not do it automatically.
-5. Run `python main.py`.
-6. Open your bot in Telegram and send `/start`.
-
-Never paste the bot token into chat, source code, screenshots, or public files. If it has been exposed, revoke it with BotFather and create a new one.
+## Deploy on Render
+1. Upload `main.py`, `requirements.txt`, and this `README.md` to the root of your GitHub repository, replacing the old files.
+2. In Render, create **New + → Web Service** and connect the repository.
+3. Set Runtime to `Python`.
+4. Build Command: `pip install -r requirements.txt`
+5. Start Command: `python main.py`
+6. Add these Environment Variables:
+   - `TELEGRAM_BOT_TOKEN` — your BotFather token. Keep it private.
+   - `ADMIN_ID` — your numeric Telegram user ID.
+   - `APP_URL` — the Render service URL, such as `https://your-service-name.onrender.com`
+   - `WEBHOOK_SECRET` — a long random string you create.
+7. Deploy, open the service URL, then send `/start` to your BotFather bot.
 
 ## Commands
+`/status`, `/on`, `/off`, `/setreply your message`, `/reply`, `/help`
 
-- `/start` — open the panel
-- `/status` — view panel state and default reply
-- `/toggle` — toggle the panel setting
-- `/setdefault Your message` — change default template
-- `/setreply friends | Your message` — save a category template
-- `/replies` — list saved templates
-
-Supported categories: `friends`, `family`, `strangers`, `groups`.
+Never share your bot token, Telegram login code, password, or account session.
